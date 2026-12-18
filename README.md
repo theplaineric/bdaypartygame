@@ -1,54 +1,33 @@
-# Brainrot Kahoot
+# Brainrot Kahoot (multiplayer)
 
-Chaotic static quiz built with Next.js.
+Kahoot-style party quiz. One laptop runs the host screen on a TV, and everyone joins from their phone with a PIN or QR code. A PartyKit server keeps the game state and scores.
 
-## Getting Started
+This branch has the multiplayer version. `main` has the single-device static quiz that deploys to GitHub Pages.
+
+## Run it on your Wi‑Fi
 
 ```bash
 pnpm install
+pnpm party --port 1999   # game server (src/party/game.ts)
+pnpm dev                  # Next.js app on port 3000
 ```
 
-Run local dev:
+Open `http://<laptop-wifi-ip>:3000/host` on the laptop, not `localhost`, so the QR code and phones point at your laptop. Phones join at `/play`.
 
-```bash
-pnpm dev
-```
-
-Open:
+If the auto-detected addresses are wrong, set them in `.env.local`:
 
 ```text
-http://localhost:3000/play
+NEXT_PUBLIC_APP_URL=http://192.168.1.25:3000
+NEXT_PUBLIC_PARTYKIT_HOST=192.168.1.25:1999
 ```
 
-## Static Export
+## How a game runs
 
-This repo is configured for `next build` static export.
+The host starts the game from the lobby. Each question shows a get-ready screen, then the question. The reveal comes when everyone has answered or the timer runs out. The host then steps through the leaderboard to the next question and finally the podium. Chaos rounds (double points, speed demon, blind round, reverse scoring, sabotage vote) come from the `chaos` field in `src/lib/questions.ts`.
 
-```bash
-pnpm build
-```
+Players who refresh or lose Wi‑Fi rejoin automatically. They can also rejoin by entering the same name again.
 
-The exported site will be written to `out/`.
+## Customizing
 
-## GitHub Pages
-
-For a project Pages site such as `https://<user>.github.io/<repo>/`, build with a base path:
-
-```bash
-NEXT_PUBLIC_BASE_PATH=/bdaypartygame pnpm build
-```
-
-If you use a custom domain or a user site at the root, leave `NEXT_PUBLIC_BASE_PATH` unset.
-
-This repo also includes a GitHub Actions workflow at `.github/workflows/pages.yml` that deploys the static export to GitHub Pages on pushes to `main`.
-
-## Customizing The Quiz
-
-- Edit `src/lib/questions.ts` to swap in your own questions, media, and audio.
-- The playable quiz lives at `/play`.
-- The old multiplayer host route now just points people to the static quiz.
-
-## Notes
-
-- Questions, scoring, and game flow are all local client state now.
-- This version is suitable for static hosting, including GitHub Pages.
+- Questions, media and audio: `src/lib/questions.ts` and `public/`.
+- Scoring rules: `src/lib/scoring.ts` and `src/lib/constants.ts`.

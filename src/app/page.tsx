@@ -10,21 +10,21 @@ export default function Home() {
         <h2 className="text-4xl font-black text-neon-pink tracking-wider">
           BRAINROT KAHOOT
         </h2>
-        <p className="text-zinc-500 mt-4 text-lg">a chaotic static quiz you can play on any single device 💀🔥</p>
+        <p className="text-zinc-500 mt-4 text-lg">the most UNHINGED birthday quiz ever created 💀🔥</p>
       </div>
 
       <div className="flex flex-col gap-4 w-full max-w-xs">
         <Link
-          href="/play"
+          href="/host"
           className="flex items-center justify-center h-16 rounded-2xl bg-neon-pink text-white font-black text-xl tracking-wide transition-transform hover:scale-105 active:scale-95"
         >
-          PLAY QUIZ
+          HOST GAME
         </Link>
         <Link
-          href="/host"
+          href="/play"
           className="flex items-center justify-center h-16 rounded-2xl bg-neon-blue text-black font-black text-xl tracking-wide transition-transform hover:scale-105 active:scale-95"
         >
-          STATIC INFO
+          JOIN GAME
         </Link>
       </div>
 
